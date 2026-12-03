@@ -1,0 +1,36 @@
+name: GR Studio CI
+
+on:
+  push:
+    paths:
+      - "studio/**"
+      - "catalog/**"
+      - "docs/licensing/**"
+      - ".github/workflows/gr-studio-ci.yml"
+  pull_request:
+    paths:
+      - "studio/**"
+      - "catalog/**"
+      - "docs/licensing/**"
+      - ".github/workflows/gr-studio-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm run build

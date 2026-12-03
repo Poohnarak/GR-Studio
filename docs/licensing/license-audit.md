@@ -1,7 +1,8 @@
 # Phase 1 license audit
 
-**Audit date:** 2026-12-03  
-**Upstream:** ahonn/GRKit, version 1.7.2  
+**Audit date:** 2026-12-03
+
+**Upstream:** ahonn/GRKit, version 1.7.2
 **Status:** Initial source inventory; not legal advice.
 
 ## Files inspected

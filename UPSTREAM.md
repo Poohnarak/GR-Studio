@@ -7,6 +7,10 @@ GR Studio is developed as a fork of [GRKit](https://github.com/ahonn/GRKit).
 - Upstream version inspected for Phase 1: `1.7.2`
 - Local working branch: `gr-studio/phase-1`
 
+## Inspected upstream revision
+
+The Phase 1 source snapshot is recorded in the local Git history. Run `git rev-parse origin/main` to identify the exact upstream commit used for a future audit/rebase.
+
 ## Required practices
 
 1. Preserve upstream copyright notices, LICENSE files, source headers, and history.
