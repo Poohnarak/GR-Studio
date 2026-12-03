@@ -12,7 +12,12 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b --pretty",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "wasm": "sh ../scripts/build-wasm.sh",
+    "predev": "npm run wasm",
+    "prebuild": "npm run wasm",
+    "pretypecheck": "npm run wasm",
+    "pretest": "npm run wasm"
   },
   "dependencies": {
     "@vitejs/plugin-react": "4.7.0",

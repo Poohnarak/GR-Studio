@@ -4,13 +4,28 @@ on:
   push:
     paths:
       - "studio/**"
+      - "scripts/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "crates/grkit-wasm/**"
+      - "crates/grkit-core/**"
+      - "crates/grkit-firmware/**"
       - "catalog/**"
       - "docs/licensing/**"
       - "docs/phase-2/**"
+      - "docs/phase-3/**"
       - ".github/workflows/gr-studio-ci.yml"
   pull_request:
     paths:
       - "studio/**"
+      - "scripts/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "crates/grkit-wasm/**"
+      - "crates/grkit-core/**"
+      - "crates/grkit-firmware/**"
       - "catalog/**"
       - "docs/licensing/**"
       - ".github/workflows/gr-studio-ci.yml"

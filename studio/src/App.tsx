@@ -8,8 +8,11 @@ import {
   readStoredFavorites,
 } from './catalog/model';
 import type { FilmLook } from './catalog/model';
+import EngineWorkspace from './engine/EngineWorkspace';
+import RecipeManager from './engine/RecipeManager';
+import SDCardStudio from './engine/SDCardStudio';
 
- type View = 'library' | 'engine' | 'about';
+ type View = 'library' | 'engine' | 'recipes' | 'sd' | 'about';
  type Filter = 'all' | 'favorites' | 'original' | 'community' | 'third-party';
 
 export default function App() {
@@ -113,6 +116,8 @@ export default function App() {
       <nav className="main-nav" aria-label="Main navigation">
         <button className={view === 'library' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('library'); setSelected(null); }}>Film Library <span>{String(looks.length).padStart(2, '0')}</span></button>
         <button className={view === 'engine' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('engine'); setSelected(null); }}>GRKit Engine</button>
+        <button className={view === 'recipes' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('recipes'); setSelected(null); }}>Recipes</button>
+        <button className={view === 'sd' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('sd'); setSelected(null); }}>SD Card Studio</button>
         <button className={view === 'about' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('about'); setSelected(null); }}>Project & licenses</button>
       </nav>
 
@@ -143,7 +148,9 @@ export default function App() {
         </section>
       )}
 
-      {view === 'engine' && <section className="info-section"><p className="eyebrow">RUST + WEBASSEMBLY</p><h2>GRKit Engine integration</h2><p className="section-sub">The upstream engine APIs have been inspected. The browser binding is the next integration milestone; this page deliberately does not simulate engine output.</p><div className="engine-card"><div className="engine-status"><span className="status-dot pending" />INTEGRATION IN PROGRESS</div><h3>Verified upstream capabilities</h3><ul><li>LUT / Lightroom XMP import and fitting</li><li>Native-look extraction from user-supplied firmware files</li><li>Effect preview LUT generation</li><li>Camera package assembly and recipe encode/decode</li></ul><div className="engine-note"><strong>Safety boundary</strong><p>Firmware remains user-supplied and local. GR Studio will not host or redistribute official camera firmware.</p></div><a className="source-link" href="https://github.com/Poohnarak/GR-Studio/tree/main/crates/grkit-wasm" target="_blank" rel="noreferrer">Review the upstream GRKit WASM crate ↗</a></div></section>}
+      {view === 'engine' && <EngineWorkspace />}
+      {view === 'recipes' && <RecipeManager />}
+      {view === 'sd' && <SDCardStudio />}
 
       {view === 'about' && <section className="info-section"><p className="eyebrow">TRANSPARENCY FIRST</p><h2>Project & licenses</h2><p className="section-sub">GR Studio builds on GRKit while preserving upstream notices and separate third-party terms.</p><div className="license-grid"><article><span className="field-label">UPSTREAM CORE</span><h3>AGPL-3.0-only</h3><p>GRKit workspace license. Preserve source notices and provide corresponding source when distributing covered binaries.</p></article><article><span className="field-label">CATALOG CONTENT</span><h3>Provenance required</h3><p>Each imported record must declare its source and license. No look assets are bundled by default.</p></article><article><span className="field-label">CAMERA FIRMWARE</span><h3>User supplied</h3><p>Official firmware files are not included, mirrored, or distributed by GR Studio.</p></article></div><a className="source-link" href="https://github.com/Poohnarak/GR-Studio/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noreferrer">Read third-party license register ↗</a></section>}
 

@@ -38,3 +38,10 @@ test('rejects malformed JSON and duplicate IDs atomically', () => {
   assert.equal(result.looks.length, 0);
   assert.ok(result.errors.some((error) => error.includes('Duplicate id')));
 });
+
+
+test('rejects non-HTTPS provenance URLs', () => {
+  const result = validateFilmLook({ ...validLook, source: { ...validLook.source, url: 'javascript:alert(1)' } });
+  assert.equal(result.look, undefined);
+  assert.ok(result.errors.some((error) => error.includes('HTTPS')));
+});

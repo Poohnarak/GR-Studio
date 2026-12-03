@@ -1,42 +1,25 @@
-# Phase 2 — Film Catalog
+# Phase 2 — Film Catalog and local engine imports
 
-## Current implementation
+## Public catalog
 
-- Local-first catalog stored in the current browser (`localStorage`). No account or upload endpoint is used.
-- Import one record or an array of records as JSON.
-- Validate required fields and basic types against the project film-look schema contract.
-- Search by name, ID, description, and license; filter by provenance; save favorites.
-- Inspect source, license, attribution, files, and camera compatibility for each record.
-- Export the current browser catalog as JSON.
-- Duplicate IDs are rejected; invalid batches are not partially imported.
+The public catalog is metadata-first. Each entry must include its provenance, exact source, author, version, and SPDX license. A public asset is hosted only after its redistribution terms and attribution requirements are verified. GR Studio does not mirror all upstream GRKit or GRKU film assets by default.
 
-## Important boundary
+## Private user library
 
-A catalog record is metadata only. It is not a compiled GRF effect, LUT, camera recipe, or a claim of camera compatibility. Do not add third-party looks or effect assets until the exact source, license, attribution, and redistribution terms have been reviewed. Do not bundle official camera firmware.
+- Film Look metadata imported by the user is stored in browser `localStorage` for now.
+- Compiled `.GRF` effect files, RAW preview tables, icon data, and optional tone curves are stored in browser IndexedDB.
+- User-supplied `.cube`, HALD PNG/TIFF, and Lightroom `.xmp` files are processed in a Web Worker using the real GRKit WASM engine. Users can optionally keep the original LUT in IndexedDB (up to 64 MB) for later export; it is never uploaded.
+- Native-look extraction accepts a user-selected firmware archive/file, processes it locally, and stores only the extracted effect data in IndexedDB. The original firmware file is not retained.
+- The browser library is device/browser-local. It does not sync between devices. Exported `.GRF` files can be saved by the user.
 
-## Record template
+## Camera profiles
 
-Replace every placeholder with accurate information before importing. The URL must point to the actual source and the license must match the source's terms.
+The six bundled `base_gamma` profiles are extracted from the public GRKit 1.7.2 effect catalogs and retain the upstream source URL and version. These are technical camera profiles, not film-look LUT assets. Refresh them with `node scripts/sync-camera-profiles.mjs`; do not remove attribution.
 
-```json
-{
-  "id": "my-film-look",
-  "name": "My Film Look",
-  "version": "1.0.0",
-  "description": "Describe the look and its intended use.",
-  "license": "SPDX-License-Identifier",
-  "source": {
-    "type": "original",
-    "url": "https://your-real-source.example/",
-    "author": "Your name or the actual author"
-  },
-  "files": [],
-  "cameraCompatibility": [],
-  "attribution": "Required attribution, if any.",
-  "modifications": "Describe modifications, if any."
-}
-```
+## Licensing boundary
 
-## Next engine milestone
+Imported LUTs and firmware-derived effects are marked user-supplied and rights-unverified. They are not uploaded or included in public catalog releases. A user must independently verify permission before sharing or redistributing a derived effect. Official firmware binaries are never bundled or hosted by GR Studio.
 
-The `grkit-wasm` API surface has been inspected. The Mac development host currently has no Rust toolchain, so this milestone does not claim that browser WASM execution is active. The next integration step is a reproducible Rust + `wasm32-unknown-unknown` build in CI using the exact `wasm-bindgen` version pinned by the upstream workspace, followed by an adapter around the public `import_lut_js`, `native_looks_js`, `effect_preview_js`, and recipe APIs.
+## Engine build
+
+`scripts/build-wasm.sh` builds `grkit-wasm` for `wasm32-unknown-unknown` using the Rust toolchain pinned by `rust-toolchain.toml` and `wasm-bindgen` 0.2.128, exactly matching the upstream workspace. Generated WASM bindings are build artifacts and are not committed.

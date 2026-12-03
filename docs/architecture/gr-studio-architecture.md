@@ -16,9 +16,11 @@ GR Studio is a free and open-source companion for supported RICOH GR cameras. It
 
 - Static-first; no account or server required for core workflows.
 - Film-look metadata and favorites are stored locally in the browser. Import/export uses JSON.
-- The catalog validator rejects malformed metadata and duplicate IDs; imported records retain source and license information.
-- GRKit WebAssembly integration is an explicit adapter milestone. The UI must not present simulated results as engine output.
-- SD-card writing is progressive enhancement for supported browsers and devices; ZIP download remains the fallback.
+- Compiled effects, previews, icons, and tone curves are stored in IndexedDB. Personal recipe libraries are stored locally and encoded by GRKit WASM.
+- The real GRKit WebAssembly engine imports LUTs, extracts supported native looks from user-supplied firmware files, validates recipes, and assembles camera ZIP packages.
+- The package builder fetches public GRKit 1.7.2 runtime manifests, runtime files, guides, and GRM modules from grkit.app; GRKit verifies the runtime file hashes before building.
+- The UI must not present simulated results as engine output.
+- ZIP download is implemented; direct SD-card writing and camera USB support are not yet implemented.
 - Do not claim camera USB direct-write support without device verification.
 
 ## Core modules

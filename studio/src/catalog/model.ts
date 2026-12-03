@@ -57,7 +57,7 @@ export function validateFilmLook(value: unknown, index = 0): { look?: FilmLook; 
     if (!SOURCE_TYPES.has(source.type as FilmLookSourceType)) errors.push(`${prefix}: source.type must be original, user-contributed, or third-party.`);
     if (!nonEmptyString(source.url)) errors.push(`${prefix}: source.url is required.`);
     else {
-      try { new URL(source.url); } catch { errors.push(`${prefix}: source.url must be a valid URL.`); }
+      try { const url = new URL(source.url); if (url.protocol !== 'https:') errors.push(`${prefix}: source.url must use HTTPS.`); } catch { errors.push(`${prefix}: source.url must be a valid URL.`); }
     }
     if (!nonEmptyString(source.author)) errors.push(`${prefix}: source.author is required.`);
     if (source.commit !== undefined && typeof source.commit !== 'string') errors.push(`${prefix}: source.commit must be a string.`);
