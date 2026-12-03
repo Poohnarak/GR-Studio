@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GR Studio Film Look",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "version", "license", "source"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "license": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "url", "author"],
+      "properties": {
+        "type": { "enum": ["original", "user-contributed", "third-party"] },
+        "url": { "type": "string", "format": "uri" },
+        "author": { "type": "string" },
+        "commit": { "type": "string" }
+      }
+    },
+    "files": { "type": "array", "items": { "type": "string" } },
+    "cameraCompatibility": { "type": "array", "items": { "type": "string" } },
+    "attribution": { "type": "string" },
+    "modifications": { "type": "string" }
+  }
+}
