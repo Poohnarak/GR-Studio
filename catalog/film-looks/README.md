@@ -1,3 +1,5 @@
 # Film-look catalog
 
-Only add an entry after its source, author, exact license, redistribution rights, and required attribution have been verified. The catalog starts empty intentionally. GRKit effects remain in the upstream `effects/` directory with their original notices; do not copy them here until the GR Studio catalog mapping and license tests are implemented.
+This directory is intentionally not populated with third-party look assets until provenance, license, attribution, and redistribution rights have been reviewed.
+
+GR Studio currently imports metadata records from JSON in the browser. See `docs/phase-2/film-catalog.md` for the record template and boundaries. A metadata record is not itself a camera effect or a verified compatibility claim.
